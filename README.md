@@ -308,16 +308,6 @@ Open **http://localhost:3000**.
 
 ---
 
-## Deployment (Vercel)
-
-1. Push changes to the `main` branch on GitHub.
-2. Open [Vercel](https://vercel.com/) → **Add New Project** → import **`Kumar-509/arogya-poultry-farm`**.
-3. Add all environment variables from `.env.example` under **Project Settings → Environment Variables**.
-4. Set `NEXT_PUBLIC_SITE_URL` to your deployed domain (e.g., `https://arogyapoultryfarm.com`).
-5. Click **Deploy** — Vercel handles `npm install`, `next build`, and HTTPS automatically.
-
----
-
 ## Security & Accessibility
 
 - **Signed HttpOnly Session Cookies:** Both `/admin` and `/delivery` authenticate via HMAC-SHA256 cookies with `timingSafeEqual` and automatic HTTP/HTTPS `Secure` detection.
@@ -329,10 +319,4 @@ Open **http://localhost:3000**.
 
 ---
 
-## Contact & Farm Details
 
-- **Farm Name:** Arogya Poultry Farm
-- **Address:** P2QC+M7, Marlu, Near SBI Bank, Shah Saheb Gutta, Mahbubnagar, Telangana 509002
-- **Phone / WhatsApp:** `7013983301` / `9381420125`
-- **Instagram:** [@arogya_poultry_44](https://www.instagram.com/arogya_poultry_44/)
-- **HSN / Tax:** `HSN 0407 (0% GST)` — Fresh Desi Eggs
