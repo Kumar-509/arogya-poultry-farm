@@ -13,6 +13,7 @@
 
 ## Table of Contents
 - [Overview](#overview)
+- [Farm Gallery & Outputs](#farm-gallery--outputs)
 - [Key Features](#key-features)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
@@ -35,6 +36,20 @@ It combines an editorial, heritage-inspired storefront with complete operational
 - **Customers** browse trays, learn about herbal feed, place orders (online or COD), track their rider live on a map, and share a **4-digit Delivery OTP** at the doorstep.
 - **Delivery Agents** sign in to `/delivery`, navigate with live GPS/OpenStreetMap/Google Maps, update route progress, and confirm deliveries only after verifying the customer's OTP.
 - **Admins** manage packs, stock, pricing, delivery slots, rider dispatch, WhatsApp map + OTP updates, blogs/policies, feature toggles, and JSON backups in `/admin`.
+
+---
+
+## Farm Gallery & Outputs
+
+| Farm Hero | Healthy Hens & Fresh Basket | Signature Orange Yolk |
+| :---: | :---: | :---: |
+| <img src="public/images/farm-hero.jpg" width="280" alt="Free-range brown hens at Arogya Poultry Farm" /> | <img src="public/images/healthy-hens.jpg" width="280" alt="Freshly collected desi eggs basket" /> | <img src="public/images/orange-yolk-egg.jpg" width="280" alt="Deep golden-orange desi egg yolk" /> |
+
+| 6 Desi Eggs | 12 Desi Eggs | 24 Desi Eggs | 30 Desi Eggs |
+| :---: | :---: | :---: | :---: |
+| <img src="public/images/pack-6.jpg" width="200" alt="Pack of 6 Desi Eggs" /> | <img src="public/images/pack-12.jpg" width="200" alt="Pack of 12 Desi Eggs" /> | <img src="public/images/pack-24.jpg" width="200" alt="Pack of 24 Desi Eggs" /> | <img src="public/images/pack-30.jpg" width="200" alt="Pack of 30 Desi Eggs" /> |
+
+See **[docs/OUTPUTS.md](./docs/OUTPUTS.md)** for the full herbal feed gallery, `next build` route output, live QA test results, security header verification, and WCAG button contrast audit.
 
 ---
 
