@@ -1,5 +1,7 @@
 'use client';
 
+import SiteImage from '@/components/SiteImage';
+
 import { useState } from 'react';
 import { FEED_ITEMS } from '@/lib/constants';
 import { IconCheck } from '@/components/Icons';
@@ -62,7 +64,7 @@ export default function InteractiveFeedWheel() {
 
           {/* Center Hens Photo */}
           <div className="feed-center-circle">
-            <img
+            <SiteImage
               src="/images/feed/hens-center.jpg"
               alt="Arogya Poultry Farm free-range hens eating natural grain feed"
             />
@@ -90,7 +92,7 @@ export default function InteractiveFeedWheel() {
                   onFocus={() => setActiveId(item.id)}
                   onClick={() => setActiveId(item.id)}
                 >
-                  <img src={item.img} alt={item.name} onError={handleImgFallback} />
+                  <SiteImage src={item.img} alt={item.name} onError={handleImgFallback} />
                   <span className="feed-node-label">{item.shortName}</span>
                 </button>
               </div>
@@ -102,7 +104,7 @@ export default function InteractiveFeedWheel() {
       {/* Accompanying Detail Panel (works beautifully on both desktop and mobile) */}
       <div className="feed-detail-panel" aria-live="polite">
         <div className="feed-detail-head">
-          <img
+          <SiteImage
             src={activeItem.img}
             alt={activeItem.name}
             className="feed-detail-thumb"
@@ -141,3 +143,4 @@ export default function InteractiveFeedWheel() {
     </div>
   );
 }
+

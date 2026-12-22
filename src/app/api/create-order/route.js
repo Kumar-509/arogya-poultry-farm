@@ -24,7 +24,7 @@ export async function POST(request) {
     }
 
     const totalPacks = items.reduce((sum, i) => sum + Math.max(0, Math.floor(Number(i.qty || 0))), 0);
-    if (totalPacks < 1 || totalPacks > FARM_INFO.maxPacksPerOrder) {
+    if (totalPacks < 1) {
       return NextResponse.json({ message: FARM_INFO.bulkAlertMessage }, { status: 400 });
     }
 
@@ -60,6 +60,9 @@ export async function POST(request) {
       subtotal += Number(pack.price) * qty;
     }
 
+    if (items.reduce((sum, item) => sum + Math.max(0, Math.floor(Number(item.qty || 0))) * Number(dbPacks.find(p => p.id === item.id)?.piece_count || 0), 0) > FARM_INFO.maxEggsPerOrder) {
+      return NextResponse.json({ message: FARM_INFO.bulkAlertMessage }, { status: 400 });
+    }
     if (subtotal <= 0) {
       return NextResponse.json({ message: 'Invalid order amount.' }, { status: 400 });
     }
@@ -84,3 +87,4 @@ export async function POST(request) {
     return NextResponse.json({ message: 'Could not initialize payment. Please try again.' }, { status: 500 });
   }
 }
+

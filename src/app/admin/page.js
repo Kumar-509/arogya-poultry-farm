@@ -257,6 +257,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="container section-pad">
+      <div className="admin-portal-link"><a href="/delivery" className="btn-outline">Delivery Agent Portal</a></div>
       {/* Order Inspector Modal: Map + Agent Dispatch + OTP + WhatsApp Share */}
       {activeInspect && (
         <div
@@ -367,7 +368,7 @@ export default function AdminDashboard() {
                 </button>
                 <a
                   href={buildWhatsAppUrl(
-                    `Hello ${activeInspect.customer_name}! Your Arogya Desi Eggs order ${activeInspect.order_code} is ${activeInspect.status}.\nTrack live map: ${trackingBase}/profile?track=${activeInspect.order_code}\nDoorstep Delivery OTP: ${activeInspect.delivery_otp}\n(Share this OTP only with our rider at delivery.)`
+                    `Hello ${activeInspect.customer_name}! Your Arogya Eggs order ${activeInspect.order_code} is ${activeInspect.status}.\nTrack live map: ${trackingBase}/profile?track=${activeInspect.order_code}\nDoorstep Delivery OTP: ${activeInspect.delivery_otp}\n(Share this OTP only with our rider at delivery.)`
                   )}
                   target="_blank"
                   rel="noreferrer"
@@ -566,7 +567,7 @@ export default function AdminDashboard() {
                       </button>
                       <a
                         href={buildWhatsAppUrl(
-                          `Hello ${ord.customer_name}! Your Arogya Desi Eggs order ${ord.order_code} is ${ord.status}.\nTrack live map: ${trackingBase}/profile?track=${ord.order_code}\nDelivery OTP: ${ord.delivery_otp || ''}`
+                          `Hello ${ord.customer_name}! Your Arogya Eggs order ${ord.order_code} is ${ord.status}.\nTrack live map: ${trackingBase}/profile?track=${ord.order_code}\nDelivery OTP: ${ord.delivery_otp || ''}`
                         )}
                         target="_blank"
                         rel="noreferrer"
@@ -1005,3 +1006,5 @@ export default function AdminDashboard() {
     </div>
   );
 }
+
+

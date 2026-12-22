@@ -1,11 +1,13 @@
 'use client';
 
+import SiteImage from '@/components/SiteImage';
+import { cleanDisplayText } from '@/lib/displayText';
+
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
-import { useToast } from '@/context/ToastContext';
-import { FARM_INFO, formatINR, getPackImageUrl, buildWhatsAppUrl } from '@/lib/constants';
-import { IconArrowRight, IconClose, IconTrash, IconCart, IconWhatsApp } from '@/components/Icons';
+import { formatINR, getPackImageUrl } from '@/lib/constants';
+import { IconArrowRight, IconClose, IconTrash, IconCart } from '@/components/Icons';
 
 export default function CartDrawer() {
   const {
@@ -18,7 +20,6 @@ export default function CartDrawer() {
     updatePackQty,
     removePack,
   } = useCart();
-  const { showToast } = useToast();
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -35,16 +36,10 @@ export default function CartDrawer() {
 
   if (!drawerOpen) return null;
 
-  const pct = Math.min(100, (totalPacks / FARM_INFO.maxPacksPerOrder) * 100);
 
   function handleDelta(item, delta) {
-    const ok = updatePackQty(item, delta);
-    if (!ok) {
-      showToast(
-        `Online limit is ${FARM_INFO.maxPacksPerOrder} packs. Call ${FARM_INFO.primaryPhone} for bulk orders.`,
-        'error'
-      );
-    }
+    updatePackQty(item, delta);
+
   }
 
   return (
@@ -72,18 +67,6 @@ export default function CartDrawer() {
           </button>
         </div>
 
-        <div className="cart-limit-box">
-          <div className="cart-limit-meta">
-            <span>Online allowance</span>
-            <strong>
-              {totalPacks} / {FARM_INFO.maxPacksPerOrder} packs
-            </strong>
-          </div>
-          <div className="cart-limit-track">
-            <div className="cart-limit-fill" style={{ width: `${pct}%` }} />
-          </div>
-        </div>
-
         <div className="cart-drawer-body">
           {cart.length === 0 ? (
             <div className="cart-empty">
@@ -91,7 +74,7 @@ export default function CartDrawer() {
                 <IconCart size={30} />
               </div>
               <h3>Your cart is empty</h3>
-              <p>Add farm-fresh, herbal-fed desi egg trays collected within 48 hours.</p>
+              <p>Add farm-fresh, herbal-fed egg trays collected within 48 hours.</p>
               <Link
                 href="/shop"
                 className="btn-primary"
@@ -104,14 +87,14 @@ export default function CartDrawer() {
             <div className="cart-items-list">
               {cart.map((item) => (
                 <div key={item.id} className="cart-item">
-                  <img
+                  <SiteImage
                     src={getPackImageUrl(item)}
                     alt={item.title}
                     className="cart-item-img"
                   />
                   <div className="cart-item-info">
                     <div className="cart-item-top">
-                      <h4>{item.title}</h4>
+              <h4>{cleanDisplayText(item.title)}</h4>
                       <button
                         type="button"
                         className="cart-item-remove"
@@ -150,22 +133,7 @@ export default function CartDrawer() {
                 </div>
               ))}
 
-              {totalPacks >= FARM_INFO.maxPacksPerOrder && (
-                <div className="cart-bulk-note">
-                  <strong>Need more than 5 packs?</strong>
-                  <p>Reach out directly for wholesale or family bulk pricing.</p>
-                  <a
-                    href={buildWhatsAppUrl(
-                      'Hello Arogya Poultry Farm, I would like to place a bulk order for more than 5 packs of Desi Eggs.'
-                    )}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link-inline"
-                  >
-                    <IconWhatsApp size={14} /> Message on WhatsApp
-                  </a>
-                </div>
-              )}
+
             </div>
           )}
         </div>
@@ -208,3 +176,7 @@ export default function CartDrawer() {
     </div>
   );
 }
+
+
+
+

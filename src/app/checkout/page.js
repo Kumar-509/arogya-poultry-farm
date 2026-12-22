@@ -1,9 +1,12 @@
 'use client';
 
+import SiteImage from '@/components/SiteImage';
+
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { cleanDisplayText } from '@/lib/displayText';
 import { FARM_INFO, formatINR, getPackImageUrl } from '@/lib/constants';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
@@ -115,7 +118,7 @@ export default function CheckoutPage() {
             Your Cart is Empty
           </h1>
           <p className="muted-copy" style={{ marginBottom: '24px' }}>
-            Add fresh desi egg trays from the Shop before proceeding to checkout.
+            Add fresh egg trays from the Shop before proceeding to checkout.
           </p>
           <Link href="/shop" className="btn-primary">
             Go to Shop <IconArrowRight size={16} />
@@ -410,7 +413,7 @@ export default function CheckoutPage() {
                 key={item.id}
                 style={{ display: 'flex', alignItems: 'center', gap: '12px' }}
               >
-                <img
+                <SiteImage
                   src={getPackImageUrl(item)}
                   alt={item.title}
                   style={{
@@ -422,7 +425,7 @@ export default function CheckoutPage() {
                   }}
                 />
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <strong style={{ fontSize: '0.92rem', display: 'block' }}>{item.title}</strong>
+                  <strong style={{ fontSize: '0.92rem', display: 'block' }}>{cleanDisplayText(item.title)}</strong>
                   <span className="muted-copy" style={{ fontSize: '0.8rem' }}>
                     Qty: {item.qty} ({item.qty * item.piece_count} eggs)
                   </span>
@@ -492,3 +495,4 @@ export default function CheckoutPage() {
     </div>
   );
 }
+

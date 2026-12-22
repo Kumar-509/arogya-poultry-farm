@@ -1,9 +1,9 @@
 export default function manifest() {
   return {
-    name: 'Arogya Poultry Farm — Fresh Desi Eggs',
+    name: 'Arogya Poultry Farm — Fresh Eggs',
     short_name: 'Arogya Eggs',
     description:
-      'Order farm-fresh, herbal-fed desi eggs from Arogya Poultry Farm, Mahbubnagar. Free local home delivery and Pan-India shipping.',
+      'Order farm-fresh, herbal-fed eggs from Arogya Poultry Farm, Mahbubnagar. Free local home delivery and Pan-India shipping.',
     start_url: '/',
     display: 'standalone',
     background_color: '#FAF7F0',

@@ -1,3 +1,5 @@
+import SiteImage from '@/components/SiteImage';
+import { cleanDisplayText } from '@/lib/displayText';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
@@ -13,7 +15,7 @@ export async function generateMetadata({ params }) {
     .single();
 
   if (!page) return { title: 'Page Not Found' };
-  return { title: page.title, description: page.summary };
+  return { title: cleanDisplayText(page.title), description: cleanDisplayText(page.summary) };
 }
 
 export default async function DynamicContentPage({ params }) {
@@ -34,10 +36,10 @@ export default async function DynamicContentPage({ params }) {
           {page.category}
         </span>
         <h1 className="display-lg" style={{ marginBottom: '20px' }}>
-          {page.title}
+          {cleanDisplayText(page.title)}
         </h1>
         {page.cover_image && (
-          <img
+          <SiteImage
             src={page.cover_image}
             alt={page.title}
             style={{
@@ -49,10 +51,10 @@ export default async function DynamicContentPage({ params }) {
             }}
           />
         )}
-        <div className="prose-body">{page.body}</div>
+        <div className="prose-body">{cleanDisplayText(page.body)}</div>
         <div className="btn-row" style={{ marginTop: '32px' }}>
           <Link href="/shop" className="btn-primary">
-            Order Fresh Desi Eggs <IconArrowRight size={15} />
+            Order Fresh Eggs <IconArrowRight size={15} />
           </Link>
           <Link href="/" className="btn-outline">
             ← Back to Home
@@ -62,3 +64,4 @@ export default async function DynamicContentPage({ params }) {
     </article>
   );
 }
+

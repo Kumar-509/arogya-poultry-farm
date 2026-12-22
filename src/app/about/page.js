@@ -1,3 +1,4 @@
+import SiteImage from '@/components/SiteImage';
 import Link from 'next/link';
 import { FARM_INFO, FEED_ITEMS } from '@/lib/constants';
 import { IconArrowRight, IconLeaf, IconMapPin, IconShield, IconClock } from '@/components/Icons';
@@ -5,7 +6,7 @@ import { IconArrowRight, IconLeaf, IconMapPin, IconShield, IconClock } from '@/c
 export const metadata = {
   title: 'About Us',
   description:
-    'Discover Arogya Poultry Farm in Mahbubnagar — bio-secure free-range desi poultry farming, 7-ingredient herbal vegetarian feed, and 48-hour farm-to-table egg delivery.',
+    'Discover Arogya Poultry Farm in Mahbubnagar — bio-secure free-range poultry farming, 7-ingredient herbal vegetarian feed, and 48-hour farm-to-table egg delivery.',
 };
 
 export default function AboutPage() {
@@ -19,7 +20,7 @@ export default function AboutPage() {
               {FARM_INFO.tagline} — Raised Right in Mahbubnagar.
             </h1>
             <p className="lead-copy" style={{ margin: '16px 0' }}>
-              Located at {FARM_INFO.address}, Arogya Poultry Farm raises healthy desi hens on a balanced 7-ingredient herbal vegetarian diet — Yellow Maize, Bajra (Pearl Millet), Roasted Soybean Cake, Moringa Leaves, Fresh Greens, Neem Leaf Powder, and Rock Salt with baked shells.
+              Located at {FARM_INFO.address}, Arogya Poultry Farm raises healthy hens on a balanced 7-ingredient herbal vegetarian diet — Yellow Maize, Bajra (Pearl Millet), Roasted Soybean Cake, Moringa Leaves, Fresh Greens, Neem Leaf Powder, and Rock Salt with baked shells.
             </p>
             <p className="muted-copy" style={{ marginBottom: '26px' }}>
               Every single egg is light-candled, cleaned, graded, and sealed in breathable pulp trays within 48 hours of laying — so your family receives genuine farm nutrition without middlemen or synthetic additives.
@@ -43,9 +44,9 @@ export default function AboutPage() {
               aspectRatio: '4 / 3',
             }}
           >
-            <img
+            <SiteImage
               src="/images/healthy-hens.jpg"
-              alt="Freshly collected desi eggs basket beside healthy free-range hens at Arogya Poultry Farm"
+              alt="Freshly collected eggs basket beside healthy free-range hens at Arogya Poultry Farm"
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
           </div>
@@ -117,7 +118,7 @@ export default function AboutPage() {
               className="surface-card"
               style={{ display: 'flex', gap: '14px', alignItems: 'center', padding: '18px' }}
             >
-              <img
+              <SiteImage
                 src={item.img}
                 alt={item.name}
                 style={{
@@ -166,3 +167,4 @@ export default function AboutPage() {
     </div>
   );
 }
+

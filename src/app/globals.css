@@ -52,7 +52,7 @@ html {
 }
 
 body {
-  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   color: var(--ink);
   background-color: var(--canvas);
   background-image:
@@ -128,7 +128,7 @@ textarea:focus-visible {
 }
 
 .display-xl {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: clamp(2.15rem, 4.3vw, 3.55rem);
   font-weight: 600;
   line-height: 1.09;
@@ -138,7 +138,7 @@ textarea:focus-visible {
 }
 
 .display-lg {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: clamp(1.85rem, 3.2vw, 2.7rem);
   font-weight: 600;
   line-height: 1.14;
@@ -148,7 +148,7 @@ textarea:focus-visible {
 }
 
 .display-md {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: clamp(1.45rem, 2.2vw, 1.95rem);
   font-weight: 600;
   line-height: 1.2;
@@ -472,7 +472,7 @@ textarea:focus-visible {
 }
 
 .brand-name {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-weight: 700;
   font-size: 1.14rem;
   color: var(--forest-deep);
@@ -676,7 +676,7 @@ textarea:focus-visible {
 }
 
 .hero-stat-num {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--forest-deep);
@@ -1055,7 +1055,7 @@ textarea:focus-visible {
 }
 
 .feed-detail-panel h3 {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.4rem;
   color: var(--forest-deep);
   line-height: 1.2;
@@ -1231,7 +1231,7 @@ textarea:focus-visible {
 }
 
 .forest-step-num {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.6rem;
   color: #F8D48B;
   line-height: 1;
@@ -1309,7 +1309,7 @@ textarea:focus-visible {
 }
 
 .rating-big-num {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 3.6rem;
   font-weight: 700;
   line-height: 0.95;
@@ -1414,7 +1414,7 @@ textarea:focus-visible {
 
 .review-quote-pro {
   position: relative;
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.14rem;
   color: var(--forest-deep);
   line-height: 1.5;
@@ -1516,7 +1516,7 @@ textarea:focus-visible {
 }
 
 .app-banner h2 {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   margin-bottom: 8px;
 }
@@ -1590,7 +1590,7 @@ textarea:focus-visible {
 
 .blog-card h2,
 .blog-card h3 {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.24rem;
   color: var(--forest-deep);
   line-height: 1.28;
@@ -1721,7 +1721,7 @@ textarea:focus-visible {
 }
 
 .product-title {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.24rem;
   color: var(--forest-deep);
 }
@@ -2028,7 +2028,7 @@ select {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--forest-deep);
@@ -2080,7 +2080,7 @@ select {
 }
 
 .cart-drawer-title h2 {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.3rem;
 }
 
@@ -2166,7 +2166,7 @@ select {
 }
 
 .cart-empty h3 {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.3rem;
   color: var(--forest-deep);
 }
@@ -2458,7 +2458,7 @@ select {
 }
 
 .kpi-value {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--forest-deep);
@@ -2546,7 +2546,7 @@ select {
 }
 
 .footer-brand-title {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.12rem;
   color: #fff;
   line-height: 1.2;
@@ -3469,7 +3469,7 @@ body {
 }
 
 .loyalty-stat-card strong {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.6rem;
   color: var(--forest-deep);
   display: block;
@@ -3645,7 +3645,7 @@ body {
 }
 
 .egg-size-protein {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.28rem;
   font-weight: 700;
   color: var(--leaf);
@@ -3667,7 +3667,7 @@ body {
 }
 
 .article-num {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--yolk);
@@ -3887,4 +3887,273 @@ body {
   .article-cta-box {
     padding: 24px 20px;
   }
+}
+
+
+.reel-scroll {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 8px 2px 18px;
+  scrollbar-width: thin;
+}
+.reel-card {
+  flex: 0 0 clamp(240px, 29vw, 340px);
+  scroll-snap-align: start;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--canvas-warm);
+}
+.reel-card video, .reel-card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border: 0;
+  background: var(--forest-deep);
+}
+.reel-caption { padding: 14px 16px; }
+.reel-caption p { font-weight: 600; margin-bottom: 8px; }
+.reel-caption a { display: inline-flex; align-items: center; gap: 6px; color: var(--forest-deep); }
+@media (max-width: 600px) {
+  .reel-card { flex-basis: 76vw; }
+}
+
+
+.reel-player { position: relative; }
+.reel-player video { cursor: pointer; }
+.reel-controls {
+  position: absolute;
+  bottom: 10px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, .65);
+}
+.reel-controls button {
+  color: white;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 8px;
+  padding: 6px 9px;
+  cursor: pointer;
+  font-size: .8rem;
+}
+.reel-controls input { min-width: 30px; width: 100%; accent-color: #fff; }
+
+.reel-mute {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+  background: rgba(0,0,0,.35);
+  color: white;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.review-carousel { min-width: 0; }
+.review-carousel-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding: 4px 2px 12px;
+}
+.review-carousel-track .review-card-pro {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+.review-carousel-controls, .shop-next-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.review-carousel-controls { justify-content: flex-end; margin-top: 10px; }
+.review-carousel-controls button {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--forest);
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+.shop-next-panel {
+  background: var(--sage);
+  border: 1px solid var(--sage-border);
+  border-radius: var(--r-lg);
+  padding: clamp(22px, 4vw, 42px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.shop-next-panel h2 { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; }
+.shop-next-panel p { color: var(--muted); margin-top: 8px; }
+
+.review-carousel-track .review-card-pro {
+  flex: 0 0 88%;
+  border: 1px solid var(--sage-border);
+  background: linear-gradient(145deg, #fff, #f1f7ef);
+}
+.review-quote-text {
+  font-weight: 750;
+  color: var(--forest-deep);
+  background: linear-gradient(transparent 63%, #dcebd5 63%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.review-carousel-track .review-highlight-chip {
+  background: #fce9b9;
+  color: #714000;
+  font-weight: 800;
+}
+@media (max-width: 780px) {
+  .review-carousel-track .review-card-pro { flex-basis: 92%; }
+}
+
+.google-review-mark { flex: 0 0 auto; margin-right: 5px; }
+.review-carousel-track .review-highlight-chip {
+  background: #f9d985;
+  color: #593100;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px #fff0c5;
+}
+
+/* Button surfaces and motion */
+.btn-primary, .btn-outline, .btn-forest, .btn-yolk, .btn-outline-light {
+  border-radius: 10px;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.25;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    box-shadow 180ms ease, transform 160ms ease;
+}
+.btn-primary, .btn-forest {
+  box-shadow: 0 1px 2px rgba(16, 40, 30, .16);
+}
+.btn-outline {
+  border-width: 1px;
+  box-shadow: 0 1px 2px rgba(16, 40, 30, .06);
+}
+.btn-yolk { box-shadow: 0 1px 3px rgba(117, 73, 12, .18); }
+.btn-primary:hover:not(:disabled), .btn-forest:hover:not(:disabled), .btn-yolk:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(16, 40, 30, .16);
+}
+.btn-primary:active:not(:disabled), .btn-outline:active:not(:disabled),
+.btn-forest:active:not(:disabled), .btn-yolk:active:not(:disabled), .btn-outline-light:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.btn-primary:focus-visible, .btn-outline:focus-visible, .btn-forest:focus-visible,
+.btn-yolk:focus-visible, .btn-outline-light:focus-visible {
+  outline: 3px solid #719e77;
+  outline-offset: 3px;
+}
+.ambient-mesh { animation: none; }
+.reveal-block {
+  transform: translateY(8px);
+  transition: opacity 320ms ease-out, transform 380ms cubic-bezier(.2, .65, .3, 1);
+}
+.reveal-block.is-visible { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-block { opacity: 1; transform: none; }
+  .btn-primary:hover:not(:disabled), .btn-forest:hover:not(:disabled), .btn-yolk:hover:not(:disabled),
+  .btn-primary:active:not(:disabled), .btn-outline:active:not(:disabled), .btn-forest:active:not(:disabled),
+  .btn-yolk:active:not(:disabled), .btn-outline-light:active:not(:disabled) { transform: none; }
+}
+
+.admin-portal-link { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+.footer-bottom a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* A continuous background and quieter editorial surfaces across routes. */
+body {
+  background-color: #f7f4eb;
+  background-image:
+    radial-gradient(ellipse at 8% 12%, rgba(201, 220, 193, .46), transparent 48%),
+    radial-gradient(ellipse at 88% 68%, rgba(239, 216, 174, .40), transparent 50%),
+    linear-gradient(155deg, #f8f5ec 10%, #eef3e9 55%, #f8f2e5 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.ambient-mesh { display: none; }
+.section-alt, .feed-story, .feed-wheel-solo, .article-shell,
+.surface-card, .section-head, .page-header {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.surface-card, .article-shell { border-radius: 0; }
+.navbar { border-bottom: 0; }
+.navbar-scrolled { background: rgba(246, 245, 235, .93); }
+.trust-ribbon, .benefit-card, .feed-detail-panel, .egg-size-card,
+.article-benefit-card, .myth-card, .faq-item, .compare-card,
+.rating-summary-card, .review-card-pro, .blog-card, .featured-blog-card,
+.showcase-card, .product-card, .footer-addr-card {
+  border: 0;
+  box-shadow: none;
+  background: rgba(255, 255, 255, .35);
+}
+.trust-ribbon, .feed-detail-panel, .compare-card, .rating-summary-card {
+  background: rgba(255, 255, 255, .23);
+}
+.feed-detail-panel, .feed-story { border-radius: 0; }
+.benefit-card:hover, .showcase-card:hover, .product-card:hover {
+  box-shadow: none;
+  background: rgba(255, 255, 255, .55);
+}
+.faq-item { border-radius: 0; background: transparent; }
+.faq-item + .faq-item { margin-top: 4px; }
+.faq-item.open { background: rgba(255, 255, 255, .36); }
+.article-section, .summary-divider, .footer-bottom { border: 0; }
+.article-section { padding-top: 8px; margin-top: 42px; }
+.article-prose, .prose-body { line-height: 1.85; }
+.recipe-list { display: grid; gap: 22px; margin-top: 22px; }
+.recipe-entry { display: flex; gap: 16px; align-items: flex-start; }
+.recipe-entry h3 { color: var(--forest-deep); margin-bottom: 4px; }
+.recipe-entry p { color: var(--muted); line-height: 1.75; }
+.site-footer {
+  background: transparent;
+  color: var(--ink);
+  margin-top: 24px;
+}
+.site-footer .footer-brand-title, .site-footer .footer-heading,
+.site-footer .footer-addr-name { color: var(--forest-deep); }
+.site-footer .footer-brand-tag, .site-footer .footer-desc,
+.site-footer .footer-list a, .site-footer .footer-addr-card small { color: var(--muted); }
+.site-footer .footer-contact-link, .site-footer .footer-map-link { color: var(--leaf); }
+.site-footer .footer-addr-card { background: transparent; padding: 0; border: 0; }
+.site-footer .footer-license { background: var(--sage); color: var(--forest); border: 0; }
+.site-footer .footer-list a:hover { color: var(--forest-deep); text-decoration: underline; }
+.forest-band, .article-cta-box {
+  background: transparent;
+  color: var(--forest-deep);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.forest-band::before { display: none; }
+.forest-step { background: transparent; border: 0; border-radius: 0; padding: 0; }
+.forest-step h3, .eyebrow-light { color: var(--forest); }
+.forest-step p, .article-cta-details { color: var(--muted); }
+.forest-step-num, .article-cta-details a { color: var(--leaf); }
+@media (max-width: 780px) {
+  body { background-attachment: scroll; background-size: 100% 100%; }
+  .feed-story { padding: 12px !important; }
 }

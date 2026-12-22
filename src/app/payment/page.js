@@ -103,7 +103,7 @@ export default function PaymentPage() {
             Order Confirmed!
           </h1>
           <p className="muted-copy" style={{ marginBottom: '22px' }}>
-            Thank you, <strong>{confirmed.customer_name}</strong>! Your fresh Desi Eggs are reserved for{' '}
+            Thank you, <strong>{confirmed.customer_name}</strong>! Your fresh Eggs are reserved for{' '}
             <strong>
               {confirmed.delivery_date} ({confirmed.delivery_time})
             </strong>
@@ -233,6 +233,7 @@ export default function PaymentPage() {
     setLoading(true);
     try {
       const isPlaceholderKey =
+          process.env.NEXT_PUBLIC_DEMO_MODE === '1' ||
         !process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ||
         process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID.includes('placeholder');
 
@@ -291,7 +292,7 @@ export default function PaymentPage() {
         amount: orderData.amount,
         currency: 'INR',
         name: FARM_INFO.name,
-        description: `${draft.total_packs} Desi Egg Pack(s)`,
+        description: `${draft.total_packs} Egg Pack(s)`,
         order_id: orderData.id,
         config: {
           display: {
