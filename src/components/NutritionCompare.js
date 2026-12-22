@@ -21,7 +21,7 @@ export default function NutritionCompare() {
           <span className="eyebrow" style={{ marginBottom: '4px' }}>
             Side-by-Side Comparison
           </span>
-          <h3 className="display-md">Why Families Switch to Arogya Desi Eggs</h3>
+          <h3 className="display-md">Why Families Switch to Arogya Eggs</h3>
         </div>
         <div className="compare-tabs" role="tablist" aria-label="Filter comparison">
           <button
@@ -59,7 +59,7 @@ export default function NutritionCompare() {
           <thead>
             <tr>
               <th>Quality Check</th>
-              <th className="col-desi">Arogya Desi Eggs</th>
+              <th className="col-desi">Arogya Eggs</th>
               <th>Regular Store Eggs</th>
             </tr>
           </thead>

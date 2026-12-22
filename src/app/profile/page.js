@@ -14,6 +14,7 @@ import {
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
 import {
+  IconUser,
   IconArrowRight,
   IconCheck,
   IconCopy,
@@ -43,7 +44,7 @@ function ProfileContent() {
 
   // Weekly subscription planner (saved locally & activatable via WhatsApp)
   const [subPlan, setSubPlan] = useState({
-    pack: 'Pack of 30 Desi Eggs',
+    pack: 'Pack of 30 Eggs',
     frequency: 'Weekly',
     slot: 'Morning (7:00 AM - 11:00 AM)',
   });
@@ -77,7 +78,7 @@ function ProfileContent() {
           supabase
             .from('orders')
             .select('*')
-            .or(`user_id.eq.${u.id},customer_email.eq.${u.email}`)
+            .eq('user_id', u.id)
             .order('created_at', { ascending: false }),
           supabase
             .from('user_addresses')
@@ -396,8 +397,8 @@ function ProfileContent() {
     return (
       <div className="container section-pad">
         <div className="page-header">
-          <span className="eyebrow">Customer Hub</span>
-          <h1 className="display-lg">Live Map Tracking &amp; Customer Account</h1>
+          
+          <h1 className="display-lg"><IconUser size={28} /> Profile</h1>
           <p>
             Track your delivery rider live on the map, view your 4-digit doorstep OTP, or sign in to manage your farm orders.
           </p>
@@ -683,7 +684,7 @@ function ProfileContent() {
               <div className="loyalty-stats-grid">
                 <div className="loyalty-stat-card">
                   <strong>{totalEggsOrdered}</strong>
-                  <span>Fresh Desi Eggs Ordered</span>
+                  <span>Fresh Eggs Ordered</span>
                 </div>
                 <div className="loyalty-stat-card">
                   <strong>{estProteinGrams}g</strong>
@@ -714,10 +715,10 @@ function ProfileContent() {
                     value={subPlan.pack}
                     onChange={(e) => setSubPlan({ ...subPlan, pack: e.target.value })}
                   >
-                    <option>Pack of 6 Desi Eggs</option>
-                    <option>Pack of 12 Desi Eggs</option>
-                    <option>Pack of 24 Desi Eggs</option>
-                    <option>Pack of 30 Desi Eggs</option>
+                    <option>Pack of 6 Eggs</option>
+                    <option>Pack of 12 Eggs</option>
+                    <option>Pack of 24 Eggs</option>
+                    <option>Pack of 30 Eggs</option>
                   </select>
                 </div>
                 <div className="form-group">
@@ -929,3 +930,5 @@ export default function ProfilePage() {
     </Suspense>
   );
 }
+
+

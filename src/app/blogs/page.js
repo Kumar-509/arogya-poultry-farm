@@ -1,5 +1,8 @@
 'use client';
 
+import SiteImage from '@/components/SiteImage';
+import { cleanDisplayText } from '@/lib/displayText';
+
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
@@ -37,7 +40,9 @@ export default function BlogsPage() {
           seenTitles.add(titleKey);
           return true;
         });
-        setPosts([...FEATURED_BLOG_POSTS, ...remote]);
+    setPosts([...FEATURED_BLOG_POSTS, ...remote.map((post) => ({
+      ...post, title: cleanDisplayText(post.title), summary: cleanDisplayText(post.summary),
+    }))]);
         setLoading(false);
       })
       .catch(() => {
@@ -64,7 +69,7 @@ export default function BlogsPage() {
         <span className="eyebrow">The Arogya Journal</span>
         <h1 className="display-lg">Farm Stories, Nutrition &amp; Honest Egg Guides</h1>
         <p>
-          Science-backed comparisons of desi (natukodi) vs. regular eggs in Mahabubnagar, herbal feed transparency, and family FAQs.
+          Explore our farm stories, everyday recipes, egg care tips and answers to common questions.
         </p>
       </div>
 
@@ -72,7 +77,7 @@ export default function BlogsPage() {
       {heroPost && (
         <Link href={`/blogs/${heroPost.slug}`} className="featured-blog-card">
           <div className="featured-blog-media">
-            <img src={heroPost.cover_image} alt={heroPost.title} />
+            <SiteImage src={heroPost.cover_image} alt={heroPost.title} />
             <span className="featured-blog-badge">Featured Guide</span>
           </div>
           <div className="featured-blog-body">
@@ -85,7 +90,7 @@ export default function BlogsPage() {
             <h2 className="display-md">{heroPost.title}</h2>
             <p className="muted-copy">{heroPost.summary}</p>
             <span className="link-inline" style={{ marginTop: '6px' }}>
-              Read Full Science-Backed Guide <IconArrowRight size={15} />
+              Read the Guide <IconArrowRight size={15} />
             </span>
           </div>
         </Link>
@@ -110,7 +115,7 @@ export default function BlogsPage() {
         <div className="grid-3">
           {gridPosts.map((post) => (
             <Link href={`/blogs/${post.slug}`} key={post.id || post.slug} className="blog-card">
-              <img
+              <SiteImage
                 src={post.cover_image || '/images/orange-yolk-egg.jpg'}
                 alt={post.title}
                 className="blog-card-img"
@@ -133,3 +138,4 @@ export default function BlogsPage() {
     </div>
   );
 }
+

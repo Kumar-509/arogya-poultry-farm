@@ -1,3 +1,5 @@
+import SiteImage from '@/components/SiteImage';
+import { cleanDisplayText } from '@/lib/displayText';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
@@ -50,8 +52,8 @@ export async function generateMetadata({ params }) {
   if (!post) return { title: 'Article Not Found' };
 
   return {
-    title: post.title,
-    description: post.summary,
+    title: cleanDisplayText(post.title),
+    description: cleanDisplayText(post.summary),
     openGraph: post.cover_image ? { images: [post.cover_image] } : undefined,
   };
 }
@@ -61,6 +63,36 @@ export default async function BlogDetailPage({ params }) {
   const featured = getFeaturedPostBySlug(slug);
 
   if (featured) {
+    if (featured.sections) {
+      return (
+        <article className="container section-pad" style={{ maxWidth: '840px' }}>
+          <Link href="/blogs" className="link-inline">← Back to Blogs</Link>
+          <div className="article-shell" style={{ marginTop: '24px' }}>
+            <div className="article-meta-row">
+              <span className="cat-pill">{featured.category}</span>
+              <span className="muted-copy">{featured.readMinutes} min read</span>
+            </div>
+            <h1 className="display-lg" style={{ marginBottom: '20px' }}>{featured.title}</h1>
+            <div className="article-cover-wrap">
+              <SiteImage src={featured.cover_image} alt={featured.title} />
+            </div>
+            <div className="article-prose">
+              {featured.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+            {featured.sections.map((section) => (
+              <section className="article-section" key={section.title}>
+                <h2 className="display-md">{section.title}</h2>
+                <p className="article-prose" style={{ marginTop: '12px' }}>{section.body}</p>
+              </section>
+            ))}
+            <div className="btn-row" style={{ marginTop: '32px' }}>
+              <Link href="/shop" className="btn-primary">Shop Eggs <IconArrowRight size={16} /></Link>
+              <Link href="/blogs" className="btn-outline">More Blogs</Link>
+            </div>
+          </div>
+        </article>
+      );
+    }
     const articleJsonLd = {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
@@ -109,7 +141,7 @@ export default async function BlogDetailPage({ params }) {
           </h1>
 
           <div className="article-cover-wrap">
-            <img src={featured.cover_image} alt={featured.title} />
+            <SiteImage src={featured.cover_image} alt={featured.title} />
           </div>
 
           {/* Intro */}
@@ -178,6 +210,20 @@ export default async function BlogDetailPage({ params }) {
           </section>
 
           {/* How to Verify */}
+          {featured.recipes?.length > 0 && (
+            <section className="article-section recipe-section">
+              <span className="eyebrow">From the kitchen</span>
+              <h2 className="display-md">Three easy ways to enjoy your eggs</h2>
+              <div className="recipe-list">
+                {featured.recipes.map((recipe, index) => (
+                  <div className="recipe-entry" key={recipe.title}>
+                    <span className="article-num">0{index + 1}</span>
+                    <div><h3>{recipe.title}</h3><p>{recipe.body}</p></div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
           <section className="article-section">
             <h2 className="display-md">{featured.verifyHeading}</h2>
             <p className="muted-copy" style={{ marginTop: '8px', marginBottom: '16px' }}>
@@ -198,10 +244,10 @@ export default async function BlogDetailPage({ params }) {
           {/* Order CTA */}
           <section className="article-cta-box">
             <span className="eyebrow eyebrow-light">Direct From Our Marlu Farm</span>
-            <h2 style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 'clamp(1.5rem, 2.5vw, 2rem)', marginBottom: '10px' }}>
+            <h2 style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)', marginBottom: '10px' }}>
               {featured.ctaHeading}
             </h2>
-            <p style={{ color: '#DCE9DF', marginBottom: '18px' }}>{featured.ctaBody}</p>
+            <p style={{ color: 'var(--muted)', marginBottom: '18px' }}>{featured.ctaBody}</p>
 
             <div className="article-cta-details">
               <div>
@@ -222,15 +268,15 @@ export default async function BlogDetailPage({ params }) {
 
             <div className="btn-row" style={{ marginTop: '20px' }}>
               <Link href="/shop" className="btn-yolk">
-                Order Fresh Desi Eggs <IconArrowRight size={16} />
+                Order Fresh Eggs <IconArrowRight size={16} />
               </Link>
               <a
                 href={buildWhatsAppUrl(
-                  'Hello Arogya Poultry Farm! I read your Desi Eggs guide and would like to order fresh Natukodi eggs in Mahabubnagar.'
+                  'Hello Arogya Poultry Farm! I read your Eggs guide and would like to order fresh Natukodi eggs in Mahabubnagar.'
                 )}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-outline-light"
+                className="btn-outline"
               >
                 <IconWhatsApp size={16} /> Order on WhatsApp
               </a>
@@ -285,22 +331,22 @@ export default async function BlogDetailPage({ params }) {
         </div>
 
         <h1 className="display-lg" style={{ marginBottom: '14px' }}>
-          {post.title}
+          {cleanDisplayText(post.title)}
         </h1>
 
         {post.summary && (
           <p className="lead-copy" style={{ marginBottom: '24px' }}>
-            {post.summary}
+            {cleanDisplayText(post.summary)}
           </p>
         )}
 
         {post.cover_image && (
           <div className="article-cover-wrap">
-            <img src={post.cover_image} alt={post.title} />
+            <SiteImage src={post.cover_image} alt={post.title} />
           </div>
         )}
 
-        <div className="prose-body">{post.body}</div>
+        <div className="prose-body">{cleanDisplayText(post.body)}</div>
 
         <hr className="summary-divider" style={{ margin: '34px 0 24px' }} />
 
@@ -326,10 +372,11 @@ export default async function BlogDetailPage({ params }) {
             </span>
           </div>
           <Link href="/shop" className="btn-primary btn-sm">
-            Shop Desi Eggs <IconArrowRight size={15} />
+            Shop Eggs <IconArrowRight size={15} />
           </Link>
         </div>
       </div>
     </article>
   );
 }
+

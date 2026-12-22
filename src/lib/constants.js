@@ -1,7 +1,7 @@
 export const FARM_INFO = {
   name: 'AROGYA POULTRY FARM',
   shortName: 'Arogya Poultry',
-  tagline: 'Healthy Birds, Healthy Life',
+  tagline: 'Farm Fresh. Naturally Raised.',
   phones: ['7013983301', '9381420125'],
   primaryPhone: '7013983301',
   whatsappNumber: '917013983301',
@@ -11,28 +11,28 @@ export const FARM_INFO = {
     'https://www.google.com/maps?q=P2QC+M7+AROGYA+POULTRY+FARM+DESI+EGGS,+Marlu,+Shah+Saheb+Gutta,+Mahbubnagar,+Telangana+509002&ftid=0x3bca250037e788b5:0xd182e31b2442fb08',
   address: 'P2QC+M7, Marlu, Near SBI Bank, Shah Saheb Gutta, Mahbubnagar, Telangana 509002',
   freeDeliveryPincodes: ['509001', '509002'],
-  maxPacksPerOrder: 5,
+  maxEggsPerOrder: 60,
   hsnCode: 'HSN 0407 (0% GST)',
   fssaiDefault: 'FSSAI: Pending Verification | HSN: 0407 (0% GST)',
   rating: '4.9',
   reviewCount: '18+',
-  bulkAlertMessage:
-    'Online orders are limited to a maximum of 5 packs per customer. For orders above 5 packs, please contact Arogya Poultry Farm directly at 7013983301 / 9381420125 or visit Marlu, Near SBI Bank, Shah Saheb Gutta, Mahbubnagar, Telangana 509002.',
+  bulkAlertMessage: 'Please contact us on WhatsApp for this order.',
 };
 
 export const PACK_FALLBACK_IMAGES = {
-  6: '/images/pack-6.jpg',
-  12: '/images/pack-12.jpg',
-  24: '/images/pack-24.jpg',
-  30: '/images/pack-30.jpg',
+  6: '/images/clean-6.jpg',
+  12: '/images/clean-12.jpg',
+  24: '/images/clean-24.jpg',
+  30: '/images/clean-30.jpg',
 };
 
 export function getPackImageUrl(pack) {
   const count = Number(pack?.piece_count);
   const raw = pack?.image_url || '';
+  if (/^\/images\/pack-(6|12|24|30)\.(jpg|png)$/i.test(raw)) return PACK_FALLBACK_IMAGES[count];
   // Rewrite legacy missing local paths to optimized .jpg assets
   if (!raw || raw.endsWith('.webp')) {
-    return PACK_FALLBACK_IMAGES[count] || '/images/pack-30.jpg';
+    return PACK_FALLBACK_IMAGES[count] || '/images/clean-30.jpg';
   }
   if (/^\/images\/pack-(6|12|24|30)\.png$/i.test(raw)) {
     return raw.replace(/\.png$/i, '.jpg');
@@ -43,12 +43,12 @@ export function getPackImageUrl(pack) {
 export const DEFAULT_PACKS = [
   {
     id: 'preview-6',
-    title: 'Pack of 6 Desi Eggs',
+    title: 'Pack of 6 Eggs',
     subtitle: 'Ideal starter tray for small households',
     piece_count: 6,
     price: 95,
     stock: 98,
-    image_url: '/images/pack-6.jpg',
+    image_url: '/images/clean-6.jpg',
     landing_benefits: 'Rich in Protein & Vitamin D\nDeep Orange Nutrient Yolk\n100% Herbal Vegetarian Feed\nFarm-Fresh in 48 Hours',
     is_unlocked: true,
     sort_order: 1,
@@ -56,12 +56,12 @@ export const DEFAULT_PACKS = [
   },
   {
     id: 'preview-12',
-    title: 'Pack of 12 Desi Eggs',
+    title: 'Pack of 12 Eggs',
     subtitle: 'Weekly nutrition for couples & kids',
     piece_count: 12,
     price: 185,
     stock: 100,
-    image_url: '/images/pack-12.jpg',
+    image_url: '/images/clean-12.jpg',
     landing_benefits: 'High Bioavailable Protein\nRich in Choline & Vitamin D\n100% Herbal Vegetarian Feed\nFarm-Fresh in 48 Hours',
     is_unlocked: true,
     sort_order: 2,
@@ -69,12 +69,12 @@ export const DEFAULT_PACKS = [
   },
   {
     id: 'preview-24',
-    title: 'Pack of 24 Desi Eggs',
+    title: 'Pack of 24 Eggs',
     subtitle: 'Value pack for growing families',
     piece_count: 24,
     price: 360,
     stock: 99,
-    image_url: '/images/pack-24.jpg',
+    image_url: '/images/clean-24.jpg',
     landing_benefits: 'High Bioavailable Protein\nBoosts Immunity & Vision\n100% Herbal Vegetarian Feed\nFarm-Fresh in 48 Hours',
     is_unlocked: true,
     sort_order: 3,
@@ -82,12 +82,12 @@ export const DEFAULT_PACKS = [
   },
   {
     id: 'preview-30',
-    title: 'Pack of 30 Desi Eggs',
+    title: 'Pack of 30 Eggs',
     subtitle: 'Full farm tray — best value per egg',
     piece_count: 30,
     price: 450,
     stock: 100,
-    image_url: '/images/pack-30.jpg',
+    image_url: '/images/clean-30.jpg',
     landing_benefits: 'Complete Family Protein\nRich Orange Yolk & Omega-3\n100% Herbal Vegetarian Feed\nFarm-Fresh in 48 Hours',
     is_unlocked: true,
     sort_order: 4,
@@ -98,16 +98,16 @@ export const DEFAULT_PACKS = [
 export const FEED_ITEMS = [
   {
     id: 'maize',
-    name: 'Yellow Maize',
-    shortName: 'Yellow Maize',
+    name: 'Maize',
+    shortName: 'Maize',
     img: '/images/feed/maize.jpeg',
     angle: -90,
     popSide: 'bottom',
-    tag: 'Golden Yolk Color',
+    tag: 'Grain',
     bullets: [
-      'Clean natural energy for active farm hens',
-      'Natural xanthophylls create deep golden-orange yolks',
-      'Rich in Lutein to support eye vision',
+      'A familiar grain in the hens’ daily feed',
+      'Provides energy for active hens',
+      'Its natural pigments can influence yolk color',
     ],
   },
   {
@@ -117,11 +117,11 @@ export const FEED_ITEMS = [
     img: '/images/feed/bajra.jpeg',
     angle: -38,
     popSide: 'right',
-    tag: 'Warm-Weather Stamina',
+    tag: 'Millet',
     bullets: [
-      'Slow-release energy & warm-weather hen stamina',
-      'Boosts iron, magnesium, and zinc in every egg',
-      'Supports daily family immunity and energy',
+      'A millet used in the farm’s mixed feed',
+      'Provides energy as part of a balanced ration',
+      'Fed alongside other grains and leaves',
     ],
   },
   {
@@ -131,11 +131,11 @@ export const FEED_ITEMS = [
     img: '/images/feed/soyabean.jpeg',
     angle: 14,
     popSide: 'right',
-    tag: 'Natural Protein',
+    tag: 'Feed protein',
     bullets: [
-      'Lightly roasted for clean, easy protein digestion',
-      'Supplies essential amino acids for steady laying',
-      'Delivers bioavailable protein for muscle & child growth',
+      'Roasted soybean is part of the mixed feed',
+      'Provides protein for the hens',
+      'Fed with grains and leaves',
     ],
   },
   {
@@ -145,11 +145,11 @@ export const FEED_ITEMS = [
     img: '/images/feed/moringa.jpeg',
     angle: 64,
     popSide: 'right',
-    tag: 'Herbal Vitamins',
+    tag: 'Natural leaves',
     bullets: [
-      'Shade-dried leaves replace synthetic vitamin premixes',
-      'Enriches yolks with natural Vitamins A, C, E & iron',
-      'Strengthens natural immunity for hens and families',
+      'Moringa leaves are included in the hens’ feed',
+      'The leaves add variety to the daily ration',
+      'Part of the farm’s mix of greens and grains',
     ],
   },
   {
@@ -159,11 +159,11 @@ export const FEED_ITEMS = [
     img: '/images/feed/greens.jpg',
     angle: 116,
     popSide: 'left',
-    tag: 'Fresh Phytonutrients',
+    tag: 'Leaves',
     bullets: [
-      'Natural hydration, enzymes, and gut-friendly fiber',
-      'Adds natural folate and fresh phytonutrients',
-      'Produces cleaner, fresher-tasting farm eggs',
+      'Hens forage for greens on the farm',
+      'Fresh leaves are also included in their feed',
+      'The mix varies with available greens',
     ],
   },
   {
@@ -173,11 +173,11 @@ export const FEED_ITEMS = [
     img: '/images/feed/neem.jpg',
     angle: 166,
     popSide: 'left',
-    tag: 'Zero Antibiotics',
+    tag: 'Natural leaves',
     bullets: [
-      'Natural herbal dewormer — zero chemical medicines',
-      'Keeps hens healthy and parasite-free year-round',
-      'Guarantees 100% antibiotic- & drug-free eggs',
+      'Neem leaf is included in the farm’s feed mix',
+      'The farm also uses moringa and other leaves',
+      'Ask the farm for details about flock care',
     ],
   },
   {
@@ -187,11 +187,11 @@ export const FEED_ITEMS = [
     img: '/images/feed/rock-salt.jpg',
     angle: -142,
     popSide: 'left',
-    tag: 'Strong Shells',
+    tag: 'Feed minerals',
     bullets: [
-      'Sendha Namak & baked shells give pure natural calcium',
-      'Maintains hen electrolytes without synthetic powders',
-      'Builds thick, crack-resistant shells that stay fresh',
+      'Rock salt and prepared shells are part of the feed mix',
+      'Shell materials can provide calcium for laying hens',
+      'Eggs are checked before packing',
     ],
   },
 ];
@@ -199,33 +199,33 @@ export const FEED_ITEMS = [
 export const HEALTH_BENEFITS = [
   {
     id: 'protein',
-    title: 'High Bioavailable Protein',
-    desc: 'Complete amino acid profile supporting muscle recovery, child growth, and daily stamina.',
+    title: 'Protein for everyday meals',
+    desc: 'Eggs provide protein that helps your body build and repair tissues.',
   },
   {
     id: 'vitd',
-    title: 'Rich in Vitamin D',
-    desc: 'Naturally supports stronger bones, teeth, calcium absorption, and immune resilience.',
+    title: 'Vitamin D for bones',
+    desc: 'Vitamin D helps your body absorb calcium for healthy bones and teeth.',
   },
   {
     id: 'choline',
-    title: 'Choline for Brain Health',
-    desc: 'Vital nutrient that supports memory, cognitive focus, and healthy nervous system function.',
+    title: 'Nutrients for the brain',
+    desc: 'Egg yolks contain choline, a nutrient your brain and nerves use.',
   },
   {
     id: 'lutein',
-    title: 'Lutein & Zeaxanthin',
-    desc: 'Carotenoids behind our orange yolk that help protect retina health and clear vision.',
+    title: 'Nutrients for the eyes',
+    desc: 'Egg yolks contain natural pigments that help support eye health.',
   },
   {
     id: 'omega',
-    title: 'Omega-3 & Good HDL',
-    desc: 'Supports balanced cholesterol and long-term cardiovascular wellness for every age.',
+    title: 'A satisfying meal',
+    desc: 'Add eggs to vegetables, rice or roti for a simple, filling meal.',
   },
   {
     id: 'iron',
-    title: 'Iron & Vitamin B12',
-    desc: 'Helps fight everyday fatigue, boost metabolism, and maintain healthy energy levels.',
+    title: 'Vitamin B12',
+    desc: 'Vitamin B12 helps your body make red blood cells and supports your nerves.',
   },
 ];
 
@@ -233,8 +233,8 @@ export const GOOGLE_REVIEWS = [
   {
     id: 'r1',
     quote: 'Our children take every day two eggs of Arogya eggs. Truly fresh and trustworthy quality.',
-    author: 'Verified Family',
-    initials: 'VF',
+    author: 'Arogya Customer',
+    initials: 'AC',
     location: 'Mahbubnagar',
     highlight: 'Daily Family Favorite',
     rating: 5,
@@ -242,7 +242,7 @@ export const GOOGLE_REVIEWS = [
   },
   {
     id: 'r2',
-    quote: 'Good quality desi eggs and very reasonable pricing directly from the farm.',
+    quote: 'Good quality eggs and very reasonable pricing directly from the farm.',
     author: 'Local Customer',
     initials: 'LC',
     location: 'Mahbubnagar',
@@ -251,9 +251,9 @@ export const GOOGLE_REVIEWS = [
   },
   {
     id: 'r3',
-    quote: 'Good services and healthy food — Arogya desi eggs have become part of our daily routine.',
-    author: 'Google Reviewer',
-    initials: 'GR',
+    quote: 'Good services and healthy food — Arogya eggs have become part of our daily routine.',
+    author: 'Local Customer',
+    initials: 'LC',
     location: 'Mahbubnagar',
     highlight: 'Reliable Service',
     rating: 5,
@@ -345,10 +345,10 @@ export function haversineKm(a, b) {
 export const NUTRITION_COMPARISON = [
   { metric: 'Yolk Color & Carotenoids', desi: 'Deep Golden-Orange (Lutein Rich)', regular: 'Pale Yellow (Low Carotenoids)' },
   { metric: 'Hen Diet', desi: '7-Ingredient Herbal Veg Ration', regular: 'Commercial Concentrate Feed' },
-  { metric: 'Antibiotics & Hormones', desi: '0% — Natural Neem & Moringa', regular: 'Routine Preventive Additives' },
+  { metric: 'Antibiotics & Hormones', desi: '100% Natural Neem and Moringa', regular: 'Routine Preventive Additives' },
   { metric: 'Freshness to Door', desi: 'Within 48 Hours of Laying', regular: '7–21 Days Cold-Chain Storage' },
   { metric: 'Shell Strength', desi: 'Thick (Baked Shells & Rock Salt)', regular: 'Thin & Brittle' },
-  { metric: 'Taste & Aroma', desi: 'Rich, Creamy & Zero Fishy Odor', regular: 'Mild & Watery' },
+  { metric: 'Taste & Aroma', desi: 'Rich & Creamy', regular: 'Mild & Watery' },
 ];
 
 export function formatINR(amount) {
@@ -359,3 +359,9 @@ export function formatINR(amount) {
 export function buildWhatsAppUrl(message) {
   return `https://wa.me/${FARM_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
+
+
+
+
+
+

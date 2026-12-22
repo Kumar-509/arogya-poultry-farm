@@ -1,8 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    unoptimized: true,
-  },
+  output: 'standalone',
+  distDir: process.env.QA_BUILD === '1' ? '.next-qa' : '.next',
   async headers() {
     return [
       {
@@ -19,3 +18,4 @@ const nextConfig = {
 };
 
 export default nextConfig;
+

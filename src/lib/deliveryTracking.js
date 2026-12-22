@@ -100,6 +100,7 @@ export function updateTrackingEntry(orderCode, patch) {
 }
 
 export function getDemoSeedOrders() {
+  if (process.env.NEXT_PUBLIC_DEMO_MODE === '1') return [];
   const store = readTrackingStore();
   if (Array.isArray(store.demoOrders) && store.demoOrders.length > 0) {
     return store.demoOrders;
@@ -127,18 +128,18 @@ export function getDemoSeedOrders() {
       items: [
         {
           id: 'preview-30',
-          title: 'Pack of 30 Desi Eggs',
+          title: 'Pack of 30 Eggs',
           piece_count: 30,
           price: 510,
-          image_url: '/images/pack-30.jpg',
+          image_url: '/images/clean-30.jpg',
           qty: 1,
         },
         {
           id: 'preview-12',
-          title: 'Pack of 12 Desi Eggs',
+          title: 'Pack of 12 Eggs',
           piece_count: 12,
           price: 220,
-          image_url: '/images/pack-12.jpg',
+          image_url: '/images/clean-12.jpg',
           qty: 1,
         },
       ],
@@ -166,10 +167,10 @@ export function getDemoSeedOrders() {
       items: [
         {
           id: 'preview-24',
-          title: 'Pack of 24 Desi Eggs',
+          title: 'Pack of 24 Eggs',
           piece_count: 24,
           price: 420,
-          image_url: '/images/pack-24.jpg',
+          image_url: '/images/clean-24.jpg',
           qty: 1,
         },
       ],
@@ -197,10 +198,10 @@ export function getDemoSeedOrders() {
       items: [
         {
           id: 'preview-30',
-          title: 'Pack of 30 Desi Eggs',
+          title: 'Pack of 30 Eggs',
           piece_count: 30,
           price: 510,
-          image_url: '/images/pack-30.jpg',
+          image_url: '/images/clean-30.jpg',
           qty: 1,
         },
       ],
@@ -322,3 +323,4 @@ export function getDemoAdminFallbacks() {
     addresses: [DEFAULT_FARM_ADDRESS],
   };
 }
+

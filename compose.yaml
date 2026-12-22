@@ -1,0 +1,13 @@
+services:
+  client-demo:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${DEMO_SITE_URL:-http://localhost:3000}
+    image: arogya-client-demo:latest
+    ports:
+      - "3000:3000"
+    init: true
+    environment:
+      DEMO_ACCESS_PASSWORD: ${DEMO_ACCESS_PASSWORD:-}
+    restart: unless-stopped

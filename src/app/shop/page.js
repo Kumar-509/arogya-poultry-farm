@@ -1,5 +1,8 @@
 'use client';
 
+import SiteImage from '@/components/SiteImage';
+import { cleanDisplayText } from '@/lib/displayText';
+
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -32,7 +35,6 @@ function ShopContent() {
   const [loading, setLoading] = useState(true);
   const [usingPreview, setUsingPreview] = useState(false);
   const [storeOpen, setStoreOpen] = useState(true);
-  const [showLimitPopup, setShowLimitPopup] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -70,14 +72,6 @@ function ShopContent() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [highlightPackId, loading]);
 
-  useEffect(() => {
-    if (!showLimitPopup) return;
-    const onKey = (e) => {
-      if (e.key === 'Escape') setShowLimitPopup(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [showLimitPopup]);
 
   function handleQty(pack, delta) {
     if (delta > 0 && pack.stock !== null && pack.stock !== undefined) {
@@ -90,9 +84,7 @@ function ShopContent() {
     }
     const existingBefore = cart.find((i) => i.id === pack.id);
     const ok = updatePackQty(pack, delta);
-    if (!ok) {
-      setShowLimitPopup(true);
-    } else if (delta > 0 && !existingBefore) {
+    if (ok && delta > 0 && !existingBefore) {
       showToast(`Added ${pack.title} to your cart`);
     }
   }
@@ -114,7 +106,7 @@ function ShopContent() {
               <IconPhone size={16} /> Call {FARM_INFO.primaryPhone}
             </a>
             <a
-              href={buildWhatsAppUrl('Hello Arogya Poultry Farm, I would like to order fresh Desi Eggs.')}
+              href={buildWhatsAppUrl('Hello Arogya Poultry Farm, I would like to order fresh Eggs.')}
               target="_blank"
               rel="noreferrer"
               className="btn-outline"
@@ -129,55 +121,11 @@ function ShopContent() {
 
   return (
     <div className="container section-pad">
-      {/* >5 PACKS BULK MODAL */}
-      {showLimitPopup && (
-        <div
-          className="modal-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="limit-title"
-          onClick={() => setShowLimitPopup(false)}
-        >
-          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-            <span className="eyebrow">Bulk Order Desk</span>
-            <h2 id="limit-title" className="display-md" style={{ marginBottom: '12px' }}>
-              Maximum 5 Packs Per Online Order
-            </h2>
-            <p className="muted-copy" style={{ marginBottom: '24px' }}>
-              {FARM_INFO.bulkAlertMessage}
-            </p>
-            <div className="btn-row-center">
-              <a href={`tel:${FARM_INFO.primaryPhone}`} className="btn-primary">
-                <IconPhone size={16} /> Call {FARM_INFO.primaryPhone}
-              </a>
-              <a
-                href={buildWhatsAppUrl(
-                  'Hello Arogya Poultry Farm, I would like to order more than 5 packs of Desi Eggs.'
-                )}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-forest"
-              >
-                <IconWhatsApp size={16} /> WhatsApp Us
-              </a>
-              <button
-                type="button"
-                className="btn-outline"
-                onClick={() => setShowLimitPopup(false)}
-              >
-                Got It, Back to Shop
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
       <div className="page-header">
         <span className="eyebrow">Farm-Direct Store</span>
-        <h1 className="display-lg">Order Fresh Desi Eggs</h1>
+        <h1 className="display-lg">Order Fresh Eggs</h1>
         <p>
-          100% herbal-fed, antibiotic-free eggs collected daily in Mahbubnagar. Choose up to{' '}
-          {FARM_INFO.maxPacksPerOrder} packs per online order.
+          100% herbal-fed, antibiotic-free eggs collected daily in Mahbubnagar.
         </p>
         <div className="shop-meta-strip">
           <span className="meta-chip">
@@ -239,7 +187,7 @@ function ShopContent() {
                 }`}
               >
                 <div className="product-media">
-                  <img src={getPackImageUrl(pack)} alt={pack.title} />
+                  <SiteImage src={getPackImageUrl(pack)} alt={pack.title} />
                   {outOfStock ? (
                     <span className="stock-badge out">Sold Out</span>
                   ) : lowStock ? (
@@ -251,7 +199,7 @@ function ShopContent() {
 
                 <div className="product-body">
                   <div>
-                    <h2 className="product-title">{pack.title}</h2>
+          <h2 className="product-title">{cleanDisplayText(pack.title)}</h2>
                     <p className="product-sub">{pack.subtitle}</p>
                     <div className="product-price-row">
                       <span className="product-price">{formatINR(pack.price)}</span>
@@ -303,7 +251,7 @@ function ShopContent() {
         <div className="sticky-cart-bar">
           <div>
             <strong>
-              {totalPacks} / {FARM_INFO.maxPacksPerOrder} Pack{totalPacks > 1 ? 's' : ''} Selected •{' '}
+              {totalPacks} Pack{totalPacks > 1 ? 's' : ''} Selected •{' '}
               {totalEggs} Fresh Eggs
             </strong>
             <span className="sticky-cart-sub">
@@ -325,35 +273,6 @@ function ShopContent() {
         </div>
       )}
 
-      {/* BULK ORDER CALLOUT */}
-      <div className="bulk-callout">
-        <div>
-          <span className="eyebrow" style={{ marginBottom: '4px' }}>
-            Wholesale &amp; Events
-          </span>
-          <h2 className="display-md" style={{ fontSize: '1.35rem' }}>
-            Ordering more than 5 trays for your family, gym, or store?
-          </h2>
-          <p className="muted-copy" style={{ fontSize: '0.9rem', marginTop: '4px' }}>
-            Contact our Mahbubnagar farm desk directly for custom morning dispatch and bulk pricing.
-          </p>
-        </div>
-        <div className="btn-row">
-          <a href={`tel:${FARM_INFO.primaryPhone}`} className="btn-outline">
-            <IconPhone size={15} /> {FARM_INFO.primaryPhone}
-          </a>
-          <a
-            href={buildWhatsAppUrl(
-              'Hello Arogya Poultry Farm, I am interested in bulk Desi Egg trays (more than 5 packs).'
-            )}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-forest"
-          >
-            <IconWhatsApp size={16} /> Order Bulk on WhatsApp
-          </a>
-        </div>
-      </div>
     </div>
   );
 }
@@ -375,3 +294,6 @@ export default function ShopPage() {
     </Suspense>
   );
 }
+
+
+

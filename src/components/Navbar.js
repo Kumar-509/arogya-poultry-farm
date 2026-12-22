@@ -1,5 +1,7 @@
 'use client';
 
+import SiteImage from '@/components/SiteImage';
+
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -50,7 +52,7 @@ export default function Navbar() {
       <header className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
         <div className="container navbar-inner">
           <Link href="/" className="brand-link" onClick={() => setMenuOpen(false)}>
-            <img src="/images/logo.jpg" alt={FARM_INFO.name} className="brand-logo" />
+            <SiteImage src="/images/logo.jpg" alt={FARM_INFO.name} className="brand-logo" />
             <div className="brand-text">
               <span className="brand-name">Arogya Poultry</span>
               <span className="brand-tagline">{FARM_INFO.tagline}</span>
@@ -78,8 +80,8 @@ export default function Navbar() {
             <Link
               href="/profile"
               className="icon-pill"
-              aria-label="My Profile & Orders"
-              title="My Profile & Orders"
+              aria-label="Profile"
+              title="Profile"
             >
               <IconUser size={18} />
             </Link>
@@ -133,7 +135,7 @@ export default function Navbar() {
             className={pathname === '/profile' ? 'drawer-link active' : 'drawer-link'}
             onClick={() => setMenuOpen(false)}
           >
-            My Profile &amp; Orders
+            Profile
           </Link>
           <div className="drawer-footer">
             <Link
@@ -142,7 +144,7 @@ export default function Navbar() {
               style={{ width: '100%' }}
               onClick={() => setMenuOpen(false)}
             >
-              Shop Fresh Desi Eggs
+              Shop
             </Link>
           </div>
         </nav>
@@ -150,3 +152,6 @@ export default function Navbar() {
     </>
   );
 }
+
+
+

@@ -1,5 +1,5 @@
 import Script from 'next/script';
-import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google';
+import Link from 'next/link';
 import { CartProvider } from '@/context/CartContext';
 import { ToastProvider } from '@/context/ToastContext';
 import Navbar from '@/components/Navbar';
@@ -8,20 +8,6 @@ import Footer from '@/components/Footer';
 import ScrollProgressBar from '@/components/ScrollProgressBar';
 import { FARM_INFO } from '@/lib/constants';
 import './globals.css';
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-sans',
-  display: 'swap',
-});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://arogyapoultryfarm.com';
 
@@ -39,11 +25,11 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Arogya Poultry Farm — Fresh & Organic Desi Eggs | Mahbubnagar',
+    default: 'Arogya Poultry Farm — Fresh & Organic Eggs | Mahbubnagar',
     template: '%s | Arogya Poultry Farm',
   },
   description:
-    'Order farm-fresh, herbal-fed desi eggs from Arogya Poultry Farm, Mahbubnagar. 48-hour farm-to-table delivery, deep orange yolks, zero antibiotics, free local delivery.',
+    'Order farm-fresh, herbal-fed eggs from Arogya Poultry Farm, Mahbubnagar. 48-hour farm-to-table delivery, deep orange yolks, zero antibiotics, free local delivery.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
@@ -55,7 +41,7 @@ export const metadata = {
     email: false,
   },
   keywords: [
-    'desi eggs mahbubnagar',
+    'eggs mahbubnagar',
     'organic eggs telangana',
     'arogya poultry farm',
     'free range eggs',
@@ -67,15 +53,15 @@ export const metadata = {
     locale: 'en_IN',
     url: siteUrl,
     siteName: FARM_INFO.name,
-    title: 'Arogya Poultry Farm — Fresh & Organic Desi Eggs',
+    title: 'Arogya Poultry Farm — Fresh & Organic Eggs',
     description:
-      'Herbal-fed desi eggs delivered within 48 hours of laying. Free local delivery in Mahbubnagar and Pan-India shipping.',
+      'Herbal-fed eggs delivered within 48 hours of laying. Free local delivery in Mahbubnagar and Pan-India shipping.',
     images: [{ url: '/images/farm-hero.jpg', width: 1200, height: 675, alt: FARM_INFO.name }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Arogya Poultry Farm — Fresh Desi Eggs',
-    description: '100% herbal-fed, antibiotic-free desi eggs from Mahbubnagar.',
+    title: 'Arogya Poultry Farm — Fresh Eggs',
+    description: '100% herbal-fed, antibiotic-free eggs from Mahbubnagar.',
     images: ['/images/farm-hero.jpg'],
   },
 };
@@ -106,12 +92,19 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
+    <html data-scroll-behavior="smooth"
       lang="en"
-      className={`${fraunces.variable} ${jakarta.variable}`}
+      
       suppressHydrationWarning
     >
       <body>
+        {process.env.NEXT_PUBLIC_DEMO_MODE === '1' && (
+          <aside style={{ background: '#173b30', color: '#fff', padding: '8px 16px', textAlign: 'center', fontSize: '0.85rem' }}>
+            <strong>Client demo</strong> · Use fictional details. Payments are simulated.{' '}
+            <Link href="/admin" style={{ textDecoration: 'underline' }}>Admin</Link> ·{' '}
+            <Link href="/delivery" style={{ textDecoration: 'underline' }}>Delivery portal</Link>
+          </aside>
+        )}
         <div className="ambient-mesh" aria-hidden="true" />
         <ScrollProgressBar />
         <script
@@ -126,11 +119,13 @@ export default function RootLayout({ children }) {
             <CartDrawer />
           </CartProvider>
         </ToastProvider>
-        <Script
+        {process.env.NEXT_PUBLIC_DEMO_MODE !== '1' && <Script
           src="https://checkout.razorpay.com/v1/checkout.js"
           strategy="lazyOnload"
-        />
+        />}
       </body>
     </html>
   );
 }
+
+

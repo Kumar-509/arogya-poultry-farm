@@ -48,7 +48,7 @@ export async function POST(request) {
     }
 
     const totalPacks = items.reduce((sum, i) => sum + Math.max(0, Math.floor(Number(i.qty || 0))), 0);
-    if (totalPacks < 1 || totalPacks > FARM_INFO.maxPacksPerOrder) {
+    if (totalPacks < 1) {
       return NextResponse.json({ success: false, message: FARM_INFO.bulkAlertMessage }, { status: 400 });
     }
 
@@ -99,6 +99,9 @@ export async function POST(request) {
       });
     }
 
+    if (verifiedItems.reduce((sum, p) => sum + p.qty * Number(p.piece_count), 0) > FARM_INFO.maxEggsPerOrder) {
+      return NextResponse.json({ success: false, message: FARM_INFO.bulkAlertMessage }, { status: 400 });
+    }
     if (verifiedItems.length === 0) {
       return NextResponse.json({ success: false, message: 'No valid packs in order.' }, { status: 400 });
     }
@@ -155,7 +158,7 @@ export async function POST(request) {
           from: process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev',
           to: String(customer_email).trim(),
           subject: `Order Confirmed (${orderCode}) — Arogya Poultry Farm`,
-          html: `<p>Hi ${escapeHtml(customer_name)},</p><p>Your order <strong>${escapeHtml(orderCode)}</strong> for ${totalPacks} pack(s) (₹${totalAmount}) is confirmed for ${escapeHtml(delivery_date)} (${escapeHtml(delivery_time)}).</p><p>HSN 0407 (0% GST) • Fresh Desi Eggs from Mahbubnagar.</p>`,
+          html: `<p>Hi ${escapeHtml(customer_name)},</p><p>Your order <strong>${escapeHtml(orderCode)}</strong> for ${totalPacks} pack(s) (₹${totalAmount}) is confirmed for ${escapeHtml(delivery_date)} (${escapeHtml(delivery_time)}).</p><p>HSN 0407 (0% GST) • Fresh Eggs from Mahbubnagar.</p>`,
         });
       } catch {
         // Email delivery failure should not roll back a confirmed order
@@ -168,3 +171,4 @@ export async function POST(request) {
     return NextResponse.json({ success: false, message: 'Server error while placing order.' }, { status: 500 });
   }
 }
+

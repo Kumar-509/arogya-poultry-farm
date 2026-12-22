@@ -1,5 +1,14 @@
 'use client';
 
+import SiteImage from '@/components/SiteImage';
+import { cleanDisplayText } from '@/lib/displayText';
+
+import FAQAccordion from '@/components/FAQAccordion';
+import { DESI_EGG_FAQS } from '@/lib/blogPosts';
+
+import ReviewCarousel from '@/components/ReviewCarousel';
+
+
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
@@ -119,25 +128,25 @@ export default function HomePage() {
                 <IconStar size={14} />
               </span>
               <span>
-                {FARM_INFO.rating} Rated • {FARM_INFO.reviewCount} Mahbubnagar Families
+                {FARM_INFO.rating} Rated
               </span>
             </div>
 
             <h1 className="display-xl">
-              {settings.hero_title || 'Your Daily Dose of Pure Desi Nutrition.'}
+              {cleanDisplayText(settings.hero_title) || 'Your Daily Dose of Pure Nutrition.'}
             </h1>
 
             <p className="hero-subtitle">
-              {settings.hero_subtitle ||
-                'Farm-fresh, herbal-fed desi eggs from Mahbubnagar with deep golden-orange yolks. Zero antibiotics, zero synthetic hormones — delivered to your kitchen within 48 hours of laying.'}
+              {cleanDisplayText(settings.hero_subtitle) ||
+                'Farm-fresh, herbal-fed eggs from Mahbubnagar with deep golden-orange yolks. Zero antibiotics, zero synthetic hormones — delivered to your kitchen within 48 hours of laying.'}
             </p>
 
             <div className="btn-row">
               <Link href="/shop" className="btn-primary">
-                Shop Fresh Egg Packs <IconArrowRight size={16} />
+                Shop Now <IconArrowRight size={16} />
               </Link>
               <a href="#yolk-secret" className="btn-outline">
-                Explore Herbal Feed
+                Explore Our Natural Feeding
               </a>
             </div>
 
@@ -175,7 +184,7 @@ export default function HomePage() {
                   onError={() => setVideoFailed(true)}
                 />
               ) : (
-                <img
+                <SiteImage
                   src="/images/farm-hero.jpg"
                   alt="Free-range brown hens roaming at Arogya Poultry Farm in Mahbubnagar"
                   className="hero-media-img"
@@ -199,9 +208,9 @@ export default function HomePage() {
                   <IconLeaf size={18} />
                 </div>
                 <div>
-                  <div className="hero-badge-title">Signature Orange Yolk Guarantee</div>
+                    <div className="hero-badge-title">Naturally Golden Yolks</div>
                   <div className="hero-badge-sub">
-                    Fed on yellow maize, bajra, moringa, neem &amp; fresh greens
+                      Our hens enjoy grains, moringa, neem and fresh greens
                   </div>
                 </div>
               </div>
@@ -230,15 +239,15 @@ export default function HomePage() {
           <div className="trust-item">
             <div className="trust-icon"><IconLeaf size={18} /></div>
             <div>
-              <strong>7-Ingredient Feed</strong>
-              <span>Pure herbal vegetarian ration</span>
+                <strong>Natural Feed</strong>
+                <span>Grains and fresh leaves</span>
             </div>
           </div>
           <div className="trust-item">
             <div className="trust-icon"><IconShield size={18} /></div>
             <div>
-              <strong>UV Cleaned &amp; Candled</strong>
-              <span>Zero cracks, {FARM_INFO.hsnCode}</span>
+                <strong>Cleaned &amp; Checked</strong>
+                <span>Inspected before packing</span>
             </div>
           </div>
         </div>
@@ -248,7 +257,7 @@ export default function HomePage() {
       <section className="container section-pad">
         <div className="section-head">
           <span className="eyebrow">Fresh From Our Nest</span>
-          <h2 className="display-lg">Freshly Stocked Packs</h2>
+            <h2 className="display-lg">Farm-Fresh Eggs</h2>
           <p>
             Packed securely in breathable pulp trays to protect every shell from our farm to your table. Tap any tray to select quantities in the Shop.
           </p>
@@ -267,9 +276,9 @@ export default function HomePage() {
                 className="showcase-card"
               >
                 <div className="showcase-media">
-                  <img
+                  <SiteImage
                     src={getPackImageUrl(pack)}
-                    alt="Arogya fresh desi eggs pulp tray"
+                    alt="Arogya fresh eggs pulp tray"
                     loading="lazy"
                   />
                 </div>
@@ -278,12 +287,12 @@ export default function HomePage() {
                     {lines.map((line) => (
                       <li key={line}>
                         <IconCheck size={14} />
-                        <span>{line}</span>
+                      <span>{cleanDisplayText(line)}</span>
                       </li>
                     ))}
                   </ul>
                   <div className="showcase-foot">
-                    <span>Select in Shop</span>
+                      <span>Shop</span>
                     <IconArrowRight size={14} />
                   </div>
                 </div>
@@ -304,18 +313,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="surface-card" style={{ padding: '32px' }}>
+            <div className="feed-story" style={{ padding: '32px' }}>
             <InteractiveFeedWheel />
-            <p
-              style={{
-                fontSize: '0.76rem',
-                color: 'var(--subtle)',
-                textAlign: 'center',
-                marginTop: '20px',
-              }}
-            >
-              *100% chemical- &amp; antibiotic-free natural ration. For visualization only; ingredients may be fed in raw or sun-dried derived formats.
-            </p>
           </div>
         </div>
       </section>
@@ -324,21 +323,21 @@ export default function HomePage() {
       <section id="benefits" className="container section-pad">
         <div className="grid-2" style={{ alignItems: 'center', gap: '40px' }}>
           <div className="benefits-photo-wrap">
-            <img
+            <SiteImage
               src="/images/orange-yolk-egg.jpg"
-              alt="Deep golden-orange yolk of a cracked Arogya desi egg in a ceramic bowl"
+              alt="Deep golden-orange yolk of a cracked Arogya egg in a ceramic bowl"
               loading="lazy"
             />
             <span className="benefits-photo-caption">
-              Natural Lutein &amp; Xanthophyll-rich yolk
+              Naturally golden egg yolk
             </span>
           </div>
 
           <div>
             <span className="eyebrow">Daily Nutrition</span>
-            <h2 className="display-lg">Complete Health Benefits of Desi Eggs</h2>
+            <h2 className="display-lg">Everyday Benefits of Eggs</h2>
             <p className="muted-copy" style={{ marginTop: '10px' }}>
-              Nutrient-dense everyday food trusted by growing children, fitness enthusiasts, and families across Mahbubnagar.
+              Eggs are an easy way to add protein and useful nutrients to breakfast, lunch or dinner.
             </p>
 
             <div className="benefits-grid">
@@ -368,7 +367,7 @@ export default function HomePage() {
           <span className="eyebrow eyebrow-light">Farm to Table Transparency</span>
           <h2
             style={{
-              fontFamily: 'var(--font-display), Georgia, serif',
+              fontFamily: 'inherit',
               fontSize: 'clamp(1.85rem, 3.2vw, 2.6rem)',
               lineHeight: 1.15,
               maxWidth: '640px',
@@ -376,23 +375,23 @@ export default function HomePage() {
           >
             A Promise of Quality, Traced Back to Our Own Farm
           </h2>
-          <p style={{ color: '#D2E3D7', marginTop: '12px', maxWidth: '640px' }}>
-            We never resell unknown market eggs. Every tray comes straight from our bio-secure Mahbubnagar farm — raised with herbal vegetarian feed and multi-stage hygiene checks.
+          <p style={{ color: 'var(--muted)', marginTop: '12px', maxWidth: '640px' }}>
+            Every tray comes from our Mahbubnagar farm. We collect, clean and check the eggs before packing them for your doorstep.
           </p>
 
           <div className="forest-steps">
             <div className="forest-step">
               <div className="forest-step-num">01</div>
-              <h3>Herbal-Fed Free-Range Hens</h3>
+              <h3>Hens raised on the farm</h3>
               <p>
                 Flocks are nourished daily on yellow maize, bajra, roasted soybean cake, moringa, neem, fresh greens, and rock salt.
               </p>
             </div>
             <div className="forest-step">
               <div className="forest-step-num">02</div>
-              <h3>Candled, Graded &amp; UV Cleaned</h3>
+              <h3>Cleaned and checked</h3>
               <p>
-                Each egg passes light-candling and shell-strength checks before hygienic sealing in breakage-resistant pulp trays.
+                Eggs are cleaned and inspected for cracks before being packed in protective trays.
               </p>
             </div>
             <div className="forest-step">
@@ -405,7 +404,7 @@ export default function HomePage() {
           </div>
 
           <div className="btn-row">
-            <Link href="/about" className="btn-outline-light">
+            <Link href="/about" className="btn-outline">
               Read Our Farm Story <IconArrowRight size={16} />
             </Link>
             <Link href="/shop" className="btn-yolk">
@@ -497,7 +496,7 @@ export default function HomePage() {
             </div>
 
             {/* Review Cards */}
-            <div className="reviews-card-stack">
+            <ReviewCarousel>
               {GOOGLE_REVIEWS.map((rev) => (
                 <article
                   key={rev.id}
@@ -505,18 +504,24 @@ export default function HomePage() {
                 >
                   <div className="review-card-top">
                     <div className="rating-stars" aria-label="5 out of 5 stars">
+                      <svg className="google-review-mark" width="22" height="22" viewBox="0 0 48 48" aria-label="Google" role="img">
+                        <path fill="#4285F4" d="M43.6 24.5c0-1.5-.1-2.9-.4-4.3H24v8.1h11c-.5 2.6-2 4.8-4.2 6.3v5.3h6.8c4-3.7 6-9 6-15.4z"/>
+                        <path fill="#34A853" d="M24 44c5.5 0 10.2-1.8 13.6-5l-6.8-5.3c-1.8 1.2-4.1 2-6.8 2-5.3 0-9.8-3.6-11.4-8.4h-7v5.5C9 39.4 16 44 24 44z"/>
+                        <path fill="#FBBC05" d="M12.6 27.3a12 12 0 0 1 0-7.6v-5.5h-7a20 20 0 0 0 0 18.6z"/>
+                        <path fill="#EA4335" d="M24 11.3c3 0 5.7 1 7.8 3l5.9-5.9C34.2 5.1 29.5 3 24 3 16 3 9 7.6 5.6 14.2l7 5.5c1.6-4.9 6.1-8.4 11.4-8.4z"/>
+                      </svg>
                       <IconStar size={15} />
                       <IconStar size={15} />
                       <IconStar size={15} />
                       <IconStar size={15} />
                       <IconStar size={15} />
                     </div>
-                    <span className="review-highlight-chip">{rev.highlight}</span>
+                    <strong className="review-highlight-chip">{rev.highlight}</strong>
                   </div>
 
                   <p className="review-quote-pro">
                     <span className="review-quote-mark" aria-hidden="true">&ldquo;</span>
-                    {rev.quote}
+                    <strong className="review-quote-text">{rev.quote}</strong>
                   </p>
 
                   <div className="review-meta-pro">
@@ -529,13 +534,9 @@ export default function HomePage() {
                         <span>{rev.location} • Telangana</span>
                       </div>
                     </div>
-                    <span className="review-verified-pill">
-                      <IconCheck size={12} /> Verified Google Review
-                    </span>
                   </div>
                 </article>
-              ))}
-            </div>
+              ))}</ReviewCarousel>
           </div>
         </div>
       </section>
@@ -581,96 +582,6 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 8. INSTAGRAM SOCIAL FEED */}
-      {settings.feature_social_feed !== 'false' && (
-        <section className="container section-pad">
-          <div className="section-head">
-            <span className="eyebrow">Behind The Scenes</span>
-            <h2 className="display-lg">Where Good Nutrition Brings Us Together</h2>
-            <p>
-              Follow daily flock care, morning egg collections, and nutrition tips on Instagram{' '}
-              <a
-                href={FARM_INFO.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="link-inline"
-              >
-                {FARM_INFO.instagram}
-              </a>
-            </p>
-          </div>
-
-          {videos.length > 0 ? (
-            <div className="auto-grid">
-              {videos.map((vid) => (
-                <div className="surface-card" key={vid.id} style={{ padding: '14px' }}>
-                  <video
-                    src={vid.video_url}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    style={{
-                      width: '100%',
-                      height: '260px',
-                      objectFit: 'cover',
-                      borderRadius: '12px',
-                      background: 'var(--forest-deep)',
-                    }}
-                  />
-                  <p style={{ marginTop: '10px', fontSize: '0.9rem', fontWeight: 600 }}>
-                    {vid.caption}
-                  </p>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div
-              className="surface-card"
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '20px',
-                background: 'var(--canvas-warm)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <img
-                  src="/images/healthy-hens.jpg"
-                  alt="Fresh eggs basket at Arogya Poultry Farm"
-                  style={{
-                    width: '84px',
-                    height: '84px',
-                    borderRadius: '16px',
-                    objectFit: 'cover',
-                    flexShrink: 0,
-                  }}
-                />
-                <div>
-                  <h3 className="display-md" style={{ fontSize: '1.25rem' }}>
-                    Daily Updates on {FARM_INFO.instagram}
-                  </h3>
-                  <p className="muted-copy" style={{ fontSize: '0.9rem' }}>
-                    Morning egg harvests, herbal feed preparation, and customer stories from Mahbubnagar.
-                  </p>
-                </div>
-              </div>
-              <a
-                href={FARM_INFO.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-forest"
-              >
-                <IconInstagram size={17} /> Follow {FARM_INFO.instagram}
-              </a>
-            </div>
-          )}
-        </section>
-      )}
-
       {/* 9. THE JOURNAL (BLOG PREVIEW) */}
       {settings.feature_articles !== 'false' && blogs.length > 0 && (
         <section className="section-alt section-pad">
@@ -687,7 +598,7 @@ export default function HomePage() {
             <div className="grid-3">
               {blogs.map((post) => (
                 <Link href={`/blogs/${post.slug}`} key={post.id} className="blog-card">
-                  <img
+                  <SiteImage
                     src={post.cover_image || '/images/orange-yolk-egg.jpg'}
                     alt={post.title}
                     loading="lazy"
@@ -695,8 +606,8 @@ export default function HomePage() {
                   />
                   <div className="blog-card-body">
                     <span className="cat-pill">{post.category}</span>
-                    <h3>{post.title}</h3>
-                    <p>{post.summary}</p>
+                  <h3>{cleanDisplayText(post.title)}</h3>
+                  <p>{cleanDisplayText(post.summary)}</p>
                     <span className="blog-card-foot">Read Article →</span>
                   </div>
                 </Link>
@@ -705,6 +616,31 @@ export default function HomePage() {
           </div>
         </section>
       )}
+
+      <div className="container section-pad"><FAQAccordion items={DESI_EGG_FAQS} /></div>
+      <section className="container section-pad">
+        <div className="shop-next-panel">
+          <div>
+            <h2>Ready for farm-fresh eggs?</h2>
+            <p>Explore our egg packs or get in touch with the farm.</p>
+          </div>
+          <div className="shop-next-actions">
+            <Link href="/shop" className="btn-primary">Shop Fresh Eggs <IconArrowRight size={16} /></Link>
+            <Link href="/contact" className="btn-outline">Contact the Farm</Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+

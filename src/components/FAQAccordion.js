@@ -2,13 +2,12 @@
 
 import { useState } from 'react';
 
-export default function FAQAccordion({ items = [], heading = 'Frequently Asked Questions About Arogya Poultry Farm & Desi Eggs' }) {
+export default function FAQAccordion({ items = [], heading = 'FAQ' }) {
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
     <section className="faq-section" aria-labelledby="faq-heading">
       <div className="faq-head">
-        <span className="eyebrow">Honest Answers</span>
         <h2 id="faq-heading" className="display-lg">
           {heading}
         </h2>
@@ -42,3 +41,4 @@ export default function FAQAccordion({ items = [], heading = 'Frequently Asked Q
     </section>
   );
 }
+

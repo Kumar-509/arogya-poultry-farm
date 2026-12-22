@@ -18,7 +18,7 @@ import {
 export default function ContactPage() {
   const [addresses, setAddresses] = useState([DEFAULT_FARM_ADDRESS]);
   const [waName, setWaName] = useState('');
-  const [waPack, setWaPack] = useState('Pack of 30 Desi Eggs');
+  const [waPack, setWaPack] = useState('Pack of 30 Eggs');
   const [waQty, setWaQty] = useState(1);
   const [waAddr, setWaAddr] = useState('');
   const [honeypot, setHoneypot] = useState('');
@@ -92,10 +92,10 @@ export default function ContactPage() {
                 value={waPack}
                 onChange={(e) => setWaPack(e.target.value)}
               >
-                <option>Pack of 6 Desi Eggs</option>
-                <option>Pack of 12 Desi Eggs</option>
-                <option>Pack of 24 Desi Eggs</option>
-                <option>Pack of 30 Desi Eggs</option>
+                <option>Pack of 6 Eggs</option>
+                <option>Pack of 12 Eggs</option>
+                <option>Pack of 24 Eggs</option>
+                <option>Pack of 30 Eggs</option>
               </select>
             </div>
             <div className="form-group">

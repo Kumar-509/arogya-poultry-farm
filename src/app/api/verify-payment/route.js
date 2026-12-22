@@ -73,6 +73,9 @@ export async function POST(request) {
       });
     }
 
+    if (verifiedItems.reduce((sum, p) => sum + p.qty * Number(p.piece_count), 0) > FARM_INFO.maxEggsPerOrder) {
+      return NextResponse.json({ success: false, message: FARM_INFO.bulkAlertMessage }, { status: 400 });
+    }
     if (verifiedItems.length === 0) {
       return NextResponse.json({ success: false, message: 'No valid order items found.' }, { status: 400 });
     }
@@ -130,7 +133,7 @@ export async function POST(request) {
           from: process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev',
           to: String(customer_email).trim(),
           subject: `Payment Receipt (${orderCode}) — Arogya Poultry Farm`,
-          html: `<p>Thank you ${escapeHtml(customer_name)}!</p><p>Payment received (ID: ${escapeHtml(razorpay_payment_id)}) for order <strong>${escapeHtml(orderCode)}</strong> (₹${totalAmount}).</p><p>HSN 0407 (0% GST) • Fresh Desi Eggs from Mahbubnagar.</p>`,
+          html: `<p>Thank you ${escapeHtml(customer_name)}!</p><p>Payment received (ID: ${escapeHtml(razorpay_payment_id)}) for order <strong>${escapeHtml(orderCode)}</strong> (₹${totalAmount}).</p><p>HSN 0407 (0% GST) • Fresh Eggs from Mahbubnagar.</p>`,
         });
       } catch {
         // Non-blocking
@@ -143,3 +146,4 @@ export async function POST(request) {
     return NextResponse.json({ success: false, message: 'Payment verification failed.' }, { status: 500 });
   }
 }
+

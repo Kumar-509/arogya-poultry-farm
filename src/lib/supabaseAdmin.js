@@ -1,8 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
+import { demoAdminClient } from '@/lib/demoStore';
 
 let cachedAdmin = null;
 
 function getAdminClient() {
+  if (process.env.NEXT_PUBLIC_DEMO_MODE === '1') return demoAdminClient();
   if (cachedAdmin) return cachedAdmin;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =

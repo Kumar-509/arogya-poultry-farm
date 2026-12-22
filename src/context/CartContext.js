@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { FARM_INFO, getPackImageUrl } from '@/lib/constants';
+import { FARM_INFO, getPackImageUrl, buildWhatsAppUrl } from '@/lib/constants';
 
 const CartContext = createContext(null);
 
@@ -53,7 +53,8 @@ export function CartProvider({ children }) {
       const nextQty = currentQty + delta;
 
       if (nextQty < 0) return true;
-      if (delta > 0 && totalPacks + delta > FARM_INFO.maxPacksPerOrder) {
+      if (delta > 0 && totalEggs + delta * Number(pack.piece_count) > FARM_INFO.maxEggsPerOrder) {
+        window.open(buildWhatsAppUrl("Hello Arogya Poultry Farm, I would like to order " + (totalEggs + delta * Number(pack.piece_count)) + " eggs."), "_blank", "noopener,noreferrer");
         return false;
       }
 
@@ -78,7 +79,7 @@ export function CartProvider({ children }) {
       }
       return true;
     },
-    [cart, totalPacks]
+    [cart, totalEggs]
   );
 
   const removePack = useCallback((packId) => {
@@ -118,3 +119,4 @@ export function CartProvider({ children }) {
 export function useCart() {
   return useContext(CartContext);
 }
+

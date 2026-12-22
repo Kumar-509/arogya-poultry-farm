@@ -1,5 +1,7 @@
 'use client';
 
+import SiteImage from '@/components/SiteImage';
+
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
@@ -40,7 +42,7 @@ export default function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand-col">
           <div className="footer-brand-head">
-            <img src="/images/logo.jpg" alt={FARM_INFO.name} className="footer-logo" />
+            <SiteImage src="/images/logo.jpg" alt={FARM_INFO.name} className="footer-logo" />
             <div>
               <h3 className="footer-brand-title">{FARM_INFO.name}</h3>
               <p className="footer-brand-tag">{FARM_INFO.tagline}</p>
@@ -48,7 +50,7 @@ export default function Footer() {
           </div>
 
           <p className="footer-desc">
-            Raising healthy desi hens on natural herbal vegetarian feed in Mahbubnagar. Freshly collected, candled, and delivered straight to your kitchen within 48 hours.
+            Raising healthy hens on natural herbal vegetarian feed in Mahbubnagar. Freshly collected, candled, and delivered straight to your kitchen within 48 hours.
           </p>
 
           <div className="footer-license">
@@ -75,31 +77,25 @@ export default function Footer() {
           <h4 className="footer-heading">Explore</h4>
           <ul className="footer-list">
             <li><Link href="/">Home</Link></li>
-            <li><Link href="/shop">Shop Fresh Eggs</Link></li>
-            <li><Link href="/about">Our Farm Story</Link></li>
-            <li><Link href="/blogs">Journal &amp; Recipes</Link></li>
-            <li><Link href="/contact">Contact &amp; Bulk Orders</Link></li>
-            <li><Link href="/profile">Track My Order</Link></li>
+            <li><Link href="/shop">Shop</Link></li>
+            <li><Link href="/about">Story</Link></li>
+            <li><Link href="/blogs">Blogs</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
+            <li><Link href="/profile">Track Order</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="footer-heading">Policies &amp; Help</h4>
+          <h4 className="footer-heading">Terms and Policies</h4>
           <ul className="footer-list">
             <li><Link href="/pages/privacy-policy">Privacy Policy</Link></li>
             <li><Link href="/pages/terms">Terms &amp; Conditions</Link></li>
-            <li><Link href="/pages/shipping-policy">Shipping &amp; Breakage Policy</Link></li>
-            <li className="footer-admin-item">
-              <Link href="/delivery" className="footer-admin-link">Delivery Partner Portal</Link>
-            </li>
-            <li>
-              <Link href="/admin" className="footer-admin-link">Admin Console</Link>
-            </li>
+            <li><Link href="/pages/shipping-policy">Shipping &amp; Return Policy</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="footer-heading">Farm Locations</h4>
+          <h4 className="footer-heading">Address</h4>
           <div className="footer-addresses">
             {addresses.map((addr) => (
               <div key={addr.id} className="footer-addr-card">
@@ -117,7 +113,7 @@ export default function Footer() {
               rel="noreferrer"
               className="footer-map-link"
             >
-              Open in Google Maps →
+              Locate →
             </a>
           </div>
         </div>
@@ -125,8 +121,13 @@ export default function Footer() {
 
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} {FARM_INFO.name}. All rights reserved.</span>
-        <span>Mahbubnagar, Telangana • Fresh Desi Eggs</span>
+        <Link href="/admin">Admin Console</Link>
       </div>
     </footer>
   );
 }
+
+
+
+
+

@@ -455,7 +455,7 @@ export default function DeliveryAgentPortal() {
                 </a>
                 <a
                   href={buildWhatsAppUrl(
-                    `Hello ${selectedOrder.customer_name}, this is ${agent.name} from Arogya Poultry Farm. I am on the way with your fresh desi eggs order ${selectedOrder.order_code}. Please keep your 4-digit Delivery OTP ready.`
+                    `Hello ${selectedOrder.customer_name}, this is ${agent.name} from Arogya Poultry Farm. I am on the way with your fresh eggs order ${selectedOrder.order_code}. Please keep your 4-digit Delivery OTP ready.`
                   )}
                   target="_blank"
                   rel="noreferrer"
